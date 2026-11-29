@@ -18,6 +18,8 @@ dependencies = [
     "zope.interface>=8.0.1",
 ]
 
+maintainers = [{ email = "litlab@su.suffolk.edu" }]
+
 [project.urls]
 Homepage = "https://github.com/SuffolkLITLab/docassemble-MATC209ADomesticAnimals"
 
@@ -25,3 +27,4 @@ Homepage = "https://github.com/SuffolkLITLab/docassemble-MATC209ADomesticAnimals
 where = [
     ".",
 ]
+include = ["docassemble.MATC209ADomesticAnimals", "docassemble.MATC209ADomesticAnimals.*"]
