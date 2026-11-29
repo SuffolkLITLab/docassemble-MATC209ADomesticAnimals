@@ -3,6 +3,8 @@ include:
   - docassemble.AssemblyLine:assembly_line.yml
 ---
 metadata:
+  can_I_use_this_form: Use this form with a qualifying order requested or issued in a Massachusetts abuse, harassment, family or custody case.
+  before_you_start: Gather the case details and describe the pets, who keeps them, and the protection you need.
   title: Ask the court to protect a pet
   short title: Protect a pet
   description: Ask a Massachusetts court for an order about a pet in a qualifying case.
@@ -40,7 +42,9 @@ subquestion: |
   It must be an order to leave a home, stay away, avoid contact, or give similar protection
   in an abuse, harassment, family, or child custody case. The petition lists the laws that apply.
   You can file both requests at the same time.
-yesno: qualifies
+fields:
+  - no label: qualifies
+    datatype: yesnoradio
 ---
 id: case exit
 event: case_exit
