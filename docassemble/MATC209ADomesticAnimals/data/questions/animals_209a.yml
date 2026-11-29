@@ -1,20 +1,50 @@
 ---
 include:
-  - docassemble.AssemblyLine:assembly_line.yml
+- docassemble.AssemblyLine:assembly_line.yml
+- docassemble.LITLabTheme:main.yml
 ---
 metadata:
-  can_I_use_this_form: Use this form with a qualifying order requested or issued in a Massachusetts abuse, harassment, family or custody case.
-  before_you_start: Gather the case details and describe the pets, who keeps them, and the protection you need.
+  can_I_use_this_form: Use this form with a qualifying order requested or issued in a Massachusetts abuse,
+    harassment, family or custody case.
+  before_you_start: Gather the case details and describe the pets, who keeps them, and the protection
+    you need.
   title: Ask the court to protect a pet
   short title: Protect a pet
   description: Ask a Massachusetts court for an order about a pet in a qualifying case.
   authors:
-    - Alara Akisik
+  - Alara Akisik
+  - Suffolk LIT Clinic
   jurisdiction: NAM-US-US+MA
   original_form:
-    - https://www.mass.gov/doc/petition-filed-pursuant-to-gl-209a-s-11-relative-to-domesticated-animals/download
+  - https://www.mass.gov/doc/petition-filed-pursuant-to-gl-209a-s-11-relative-to-domesticated-animals/download
   LIST_topics:
-    - FA-07-00-00-00
+  - FA-07-00-00-00
+  tags:
+  - FA-07-00-00-00
+  allowed_courts:
+  - Boston Municipal Court
+  - District Court
+  - Juvenile Court
+  - Probate and Family Court
+  - Superior Court
+  typical_role: unknown
+  estimated_completion_minutes: 10
+  estimated_completion_delta: 5
+  form_titles:
+  - Petition relative to domesticated animals under G.L. c. 209A, § 11
+  form_numbers: []
+  help_page_url: https://www.mass.gov/info-details/massachusetts-law-about-animals
+  help_page_title: Court orders about pets
+  when_you_are_finished: Print, sign, and date the petition. Give it to the clerk handling the related
+    case and ask about a hearing and notice.
+  integrated_efiling: false
+  integrated_email_filing: false
+  languages:
+  - en
+  review_date: '2026-11-29'
+  maturity: testing
+  update_notes: Updated the interview, checked the court templates, and tested completed PDFs in November
+    2026.
 ---
 mandatory: True
 code: |

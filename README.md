@@ -1,8 +1,9 @@
-# docassemble.MATC209ADomesticAnimals
+# Ask the court to protect a pet
 
-A docassemble extension.
+Ask a Massachusetts court for an order about a pet in a qualifying case.
 
-## Author
+Start at `docassemble.MATC209ADomesticAnimals:animals_209a.yml`.
 
-alara.akisik@su.suffolk.edu
+## Authors
 
+Alara Akisik, Suffolk LIT Clinic.
