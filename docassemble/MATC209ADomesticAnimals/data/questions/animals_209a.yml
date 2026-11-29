@@ -1,554 +1,241 @@
 ---
 include:
   - docassemble.AssemblyLine:assembly_line.yml
-  - docassemble.ALMassachusetts:al_massachusetts.yml
 ---
 metadata:
-  title: >-
-    Animals 209A
-  short title: >-
-    Animals 209A
-  description: |-
-    This interview helps someone in Massachusetts file a Aanimalspdf filename utf8209aanimals 1.
-  can_I_use_this_form: |
-    If you are a petitioner, you can use this interview to get a 209A order for animals.
-  before_you_start: |
-    This interview will help you file a 209A Petition for Animals 
-    
-    Before you get started, please gather:
-    
-    1. 
-    1. 
-    1. 
-    
-    When you are finished, you will need to:
-    
-    1. 
-    1.
-  maturity: production
-  estimated_completion_minutes: 10
-  estimated_completion_delta: 5
-  LIST_topics: 
-    - "GO-00-00-00-00"
-  tags:
-    - "GO-00-00-00-00"
+  title: Ask the court to protect a pet
+  short title: Protect a pet
+  description: Ask a Massachusetts court for an order about a pet in a qualifying case.
   authors:
-  original_form: []
-  original_form_published_on: ""
-  allowed_courts: 
-    - "Boston Municipal Court"
-    - "District Court"
-    - "Housing Court"
-    - "Juvenile Court"
-    - "Probate and Family Court"
-    - "Superior Court"
-  typical_role: "na"
-  al_weaver_version: "1.11.0"
-  generated_on: "2025-10-07"
-  languages:
-    - en
+    - Alara Akisik
   jurisdiction: NAM-US-US+MA
-  review_date: 2025-10-07
-  form_titles:
-    - Animals 209A
-  form_numbers: []
-  update_notes: |
+  original_form:
+    - https://www.mass.gov/doc/petition-filed-pursuant-to-gl-209a-s-11-relative-to-domesticated-animals/download
+  LIST_topics:
+    - FA-07-00-00-00
 ---
-code: |
-  # This controls the default country and list of states in address field questions
-  AL_DEFAULT_COUNTRY = "US"
----
-code: |
-  # This controls the default state in address field questions
-  AL_DEFAULT_STATE = "MA"
----
-code: |
-  github_repo_name =  'docassemble-Animals209A'
----
-code: |
-  interview_short_title = "File a Aanimalspdf filename utf8209aanimals 1"
----
-code: |
-  al_form_type = "existing_case" 
----
-objects:
-  - users: ALPeopleList.using(ask_number=True,target_number=1)
----
-sections:
-  - review_animals_209a: Review your answers
----
-#################### Interview order #####################
-comment: |
-  Controls order and branching logic for questions specific to this form
-id: interview_order_animals_209a
-code: |
-  # Set the allowed courts for this interview
-  allowed_courts = ['Boston Municipal Court', 'District Court', 'Housing Court', 'Juvenile Court', 'Probate and Family Court', 'Superior Court']
-  nav.set_section("review_animals_209a")
-  user_role = "na"
-  user_ask_role = "na"
-  order_requested
-  boston_municipal_court
-  docket_numbers.gather()
-  set_progress(12)
-  plaintiffs.gather()
-  defendants.gather()
-  petitioners.gather()
-  set_progress(24)
-  respondents.gather()
-  domesticated_animals
-  respondents1_refrain
-  set_progress(36)
-  domesticated_animals1
-  petitioners1_possess
-  petitioners1_name_full1
-  set_progress(48)
-  domesticated_animals2
-  supporting_statement
-  petititioners1_mail
-  set_progress(60)
-  trial_court.division
-  signature_date
-  interview_order_animals_209a = True
----
-###################### Main order ######################
-comment: |
-  This block includes the logic for standalone interviews.
-  Delete mandatory: True to include in another interview
 mandatory: True
 code: |
-  al_intro_screen
-  animals_209a_intro
-  interview_order_animals_209a
-  signature_date
-  # Store anonymous data for analytics / statistics
-  store_variables_snapshot(
-      persistent=True,
-      data={
-          "zip": showifdef("users[0].address.zip"),
-          "reached_interview_end": True,
-      },
-  )
-  animals_209a_download
+  if not qualifies:
+    case_exit
+  if not (stop_harm or give_care):
+    relief_exit
+  department
+  if department == "Other":
+    court_exit
+  signer
+  animal_list
+  facts
+  notice
+  if notice != "later":
+    hearing_date
+  checked_petition
+  pet_download
 ---
-id: Animals_209A
-continue button field: animals_209a_intro
+id: qualifying order
 question: |
-  Animals 209A
+  Is this request part of a Massachusetts court case?
 subquestion: |
-  This interview will help you file a 209A Petition for Animals 
-  
-  Before you get started, please gather:
-  
-  1. 
-  1. 
-  1. 
-  
-  When you are finished, you will need to:
-  
-  1. 
-  1.
-
-  If you are a petitioner, you can use this interview to get a 209A order for animals.
-
-  Most people take about 10 minutes to complete this interview.
+  Choose Yes if you are asking for an order now, or have already asked for or received one.
+  It must be an order to leave a home, stay away, avoid contact, or give similar protection
+  in an abuse, harassment, family, or child custody case. The petition lists the laws that apply.
+  You can file both requests at the same time.
+yesno: qualifies
 ---
-id: Has a prior order been requested
+id: case exit
+event: case_exit
 question: |
-  Has a prior order been requested?
+  You need a related request for a court order
+subquestion: |
+  A request about a pet cannot start a case on its own. Ask the clerk about filing it
+  with a request for protection. [Read the court's guide](https://www.mass.gov/info-details/massachusetts-law-about-animals).
+buttons:
+  - Exit: exit
+---
+id: type of protection
+question: |
+  What do you want the court to do?
 fields:
-  - "Order requested": order_requested
+  - Order the other person to leave the pets alone: stop_harm
     datatype: yesno
-    required: False
+  - Give me care and control of the pets: give_care
+    datatype: yesno
 ---
-id: what animals are you petitioning for
+id: relief exit
+event: relief_exit
 question: |
-  what animals are you petitioning for?
+  This petition asks for at least one of those orders
+subquestion: |
+  If you need a different order, ask the clerk which form fits your case.
+buttons:
+  - Exit: exit
+---
+id: court
+question: |
+  Which court has the related case?
 fields:
-  - "Domesticated Animals": domesticated_animals
+  - Court department: department
+    choices:
+      - Boston Municipal Court
+      - District Court
+      - Juvenile Court
+      - Probate and Family Court
+      - Superior Court
+      - Other
+---
+id: court exit
+event: court_exit
+question: |
+  Your court is outside this form's list
+subquestion: |
+  Ask the clerk in the court handling your case how to ask for protection for a pet.
+buttons:
+  - Exit: exit
+---
+id: case details
+question: |
+  Who is in your case?
+subquestion: |
+  Copy the court division and names from the case papers. If you are starting the case today,
+  leave the case number blank until the clerk gives you one.
+fields:
+  - Court division: division
+  - Case number, if known: docket_number
+    required: False
+  - Your full name: signer
+  - Other person's full name: opponent
+  - Which person started the related case?: role
+    choices:
+      - I did (plaintiff): plaintiff
+      - The other person did (defendant): defendant
+---
+id: pets
+question: |
+  Which pets need protection?
+subquestion: |
+  For each pet, give its name, a short description, and who owns or keeps it.
+  Include pets kept by either person or a child in the home.
+fields:
+  - All pets covered by your request: animal_list
+    input type: area
+  - Pets the other person must leave alone: protected_pets
+    show if:
+      code: stop_harm
+  - Pets you want to care for: care_pets
+    show if:
+      code: give_care
+---
+id: facts
+question: |
+  Why do the pets need this order?
+subquestion: |
+  Tell the judge what happened. If your answer needs more room, write "See attached page"
+  and attach the rest when you file.
+fields:
+  - What happened: facts
     input type: area
     maxlength: 273
 ---
-id: do you want the respondent to refrain abuse
+id: hearing notice
 question: |
-  do you want the respondent to refrain abuse?
-fields:
-  - "Respondent Refrain": respondents1_refrain
-    datatype: yesno
-    required: False
----
-id: refrain abuse of which animals
-question: |
-  refrain abuse of which animals?
-fields:
-  - "Domesticated Animals refrain": domesticated_animals1
-    maxlength: 89
-    required: False
----
-id: do you want possession
-question: |
-  do you want possession?
-fields:
-  - "Petitioner possess": petitioners1_possess
-    datatype: yesno
-    required: False
----
-id: name for possession
-question: |
-  name for possession
-fields:
-  - "Petitioners1 name full": petitioners1_name_full1
-    maxlength: 17
----
-id: possession of which animals
-question: |
-  possession of which animals?
-fields:
-  - "Domesticated animals possess": domesticated_animals2
-    maxlength: 90
----
-id: supporting statement
-question: |
-  supporting statement
-fields:
-  - "Supporting statement": supporting_statement
-    input type: area
-    maxlength: 273
----
-id: who is mailing notice
-question: |
-  who is mailing notice?
-fields:
-  - "Petititioner mail": petititioners1_mail
-    datatype: yesno
-  - "Court mail": court_mail
-    datatype: yesno
----
-id: which court are you filing in
-question: |
-  which court are you filing in?
-fields:
-  - "Boston Municipal Court": boston_municipal_court
-    datatype: yesno
-    required: False
-  - "District Court": district_court
-    datatype: yesno
-    required: False
-  - "Juvenile Court": juvenile_court
-    datatype: yesno
-    required: False
-  - "Probate Family Court": probate_family_court
-    datatype: yesno
-    required: False
-  - "Superior Court": superior_court
-    datatype: yesno
-    required: False
----
-id: preview animals_209a
-question: |
-  Preview your form before you sign it
+  What has happened with notice of the hearing?
 subquestion: |
-  Here is a preview of the form you will sign on the next page.   
-  
-  ${ al_court_bundle.as_pdf(key='preview') }
-
-  Click the image to open it in a new tab. Click the "Edit answers" button
-  to edit your answers.
-
-  ${ action_button_html(url_action('review_animals_209a'), label='Edit answers', color='info') }
-  
-  Remember to come back to this window to continue and sign your form.
-continue button field: animals_209a_preview_question    
+  This part of the form is optional. If you mail the notice, get the hearing details
+  from the clerk and mail the other person a copy at least 10 days before the hearing.
+  You can ask the clerk to schedule the hearing and notify both sides by mail.
+fields:
+  - Choose one: notice
+    choices:
+      - Leave this section blank for now: later
+      - I have the hearing date and am mailing notice: petitioner
+      - The court set the hearing and has mailed notice to both sides: court
 ---
-code: |
-  signature_fields = ['petitioners[0].signature']
+id: hearing details
+question: |
+  What hearing did the court schedule?
+fields:
+  - Court name: hearing_court
+  - City or town: hearing_city
+  - Hearing date: hearing_date
+    datatype: date
+  - Hearing time: hearing_time
+    datatype: time
 ---
-code: |
-  # This is a placeholder for the addresses that will be searched
-  # for matching address to court. Edit if court venue is based on 
-  # a different address than the user's
-  [user.address.address for user in users.complete_elements()]
-  addresses_to_search = [user.address for user in users.complete_elements()]
+id: check the petition
+question: |
+  Check your petition
+subquestion: |
+  Open the PDF and check each answer. Make sure the full names and descriptions fit.
+  ${ action_button_html(url_action("review_petition"), label="Edit answers") }
+  ${ pet_petition.pdf }
+continue button field: checked_petition
 ---
-id: animals 209a review screen
-event: review_animals_209a
+id: pet download
+event: pet_download
+question: |
+  Print and sign your petition
+subquestion: |
+  [Download the petition](${ pet_petition.pdf.url_for() }). Sign and date it on page 1.
+  Take it to the clerk in the court handling the related case. Ask how to get a hearing
+  and give notice. Follow any court order about contact with the other person.
+  Leave the judge's decision and signature blank.
+---
+attachment:
+  name: Petition to protect a pet
+  filename: petition_to_protect_a_pet
+  variable name: pet_petition
+  pdf template file: animals_209a.pdf
+  fields:
+    - "trial_court_division": ${ division }
+    - "docket_number": ${ docket_number }
+    - "plaintiffs1_name_full": ${ signer if role == "plaintiff" else opponent }
+    - "defendants1_name_full": ${ opponent if role == "plaintiff" else signer }
+    - "petitioners1_name_full": ${ signer }
+    - "order_requested": ${ qualifies }
+    - "domesticated_animals": ${ animal_list }
+    - "respondents1_refrain": ${ stop_harm }
+    - "petitioners1_possess": ${ give_care }
+    - "possession_requester": ${ signer if give_care else "" }
+    - "domesticated_animals2": ${ care_pets if give_care else "" }
+    - "respondents1_name_full": ${ opponent if stop_harm else "" }
+    - "domesticated_animals1": ${ protected_pets if stop_harm else "" }
+    - "supporting_statement": ${ facts }
+    - "petitioner_mail": ${ notice == "petitioner" }
+    - "court_mail": ${ notice == "court" }
+    - "boston_municipal_court": ${ department == "Boston Municipal Court" }
+    - "district_court": ${ department == "District Court" }
+    - "juvenile_court": ${ department == "Juvenile Court" }
+    - "probate_family_court": ${ department == "Probate and Family Court" }
+    - "superior_court": ${ department == "Superior Court" }
+    - "hearing_court": ${ hearing_court if notice != "later" else "" }
+    - "hearing_city": ${ hearing_city if notice != "later" else "" }
+    - "hearing_date": ${ hearing_date.format("MM/dd/yyyy") if notice != "later" else "" }
+    - "hearing_time": ${ format_time(hearing_time, format="h:mm a").replace(chr(8239), " ") if notice != "later" else "" }
+---
+id: review pet petition
+event: review_petition
 question: |
   Review your answers
 review:
-  - Edit: boston_municipal_court
+  - Edit: department
     button: |
-      **Boston Municipal Court**:
-      ${ word(yesno(boston_municipal_court)) }
-  - Edit: district_court
+      Court: ${ department }
+  - Edit: signer
     button: |
-      **District Court**:
-      ${ word(yesno(district_court)) }
-  - Edit: juvenile_court
+      Case: ${ signer } and ${ opponent }
+  - Edit: stop_harm
     button: |
-      **Juvenile Court**:
-      ${ word(yesno(juvenile_court)) }
-  - Edit: probate_family_court
+      Orders you want
+  - Edit: animal_list
     button: |
-      **Probate Family Court**:
-      ${ word(yesno(probate_family_court)) }
-  - Edit: superior_court
+      Pets: ${ animal_list }
+  - Edit: facts
     button: |
-      **Superior Court**:
-      ${ word(yesno(superior_court)) }
-  - Edit: docket_numbers.revisit
+      What happened: ${ facts }
+  - Edit: notice
     button: |
-      **Docket numbers**
-
-      % for item in docket_numbers:
-        * ${ item }
-      % endfor
-  - Edit: trial_court
+      Hearing notice
+  - Edit: hearing_court
     button: |
-      **Trial court**
-  
-      % if defined("trial_court.division"):
-      * division: ${ trial_court.division }
-      % endif
-  - Edit: plaintiffs.revisit
-    button: |
-      **Plaintiffs**
-
-      % for item in plaintiffs:
-        * ${ item }
-      % endfor
-  - Edit: defendants.revisit
-    button: |
-      **Defendants**
-
-      % for item in defendants:
-        * ${ item }
-      % endfor
-  - Edit: petitioners.revisit
-    button: |
-      **Petitioners**
-
-      % for item in petitioners:
-        * ${ item }
-      % endfor
-  - Edit: order_requested
-    button: |
-      **Order requested**:
-      ${ word(yesno(order_requested)) }
-  - Edit: domesticated_animals
-    button: |
-      **Domesticated Animals**:
-      > ${ single_paragraph(domesticated_animals) }
-  - Edit: respondents.revisit
-    button: |
-      **Respondents**
-
-      % for item in respondents:
-        * ${ item }
-      % endfor
-  - Edit: respondents1_refrain
-    button: |
-      **Respondent Refrain**:
-      ${ word(yesno(respondents1_refrain)) }
-  - Edit: domesticated_animals1
-    button: |
-      **Domesticated Animals refrain**:
-      ${ domesticated_animals1 }
-  - Edit: petitioners1_name_full1
-    button: |
-      **Petitioners1 name full**:
-      ${ petitioners1_name_full1 }
-  - Edit: petitioners1_possess
-    button: |
-      **Petitioner possess**:
-      ${ word(yesno(petitioners1_possess)) }
-  - Edit: domesticated_animals2
-    button: |
-      **Domesticated animals possess**:
-      ${ domesticated_animals2 }
-  - Edit: supporting_statement
-    button: |
-      **Supporting statement**:
-      > ${ single_paragraph(supporting_statement) }
-  - Edit: signature_date
-    button: |
-      **Date of signature**:
-      ${ signature_date }
-  - Edit: petititioners1_mail
-    button: |
-      **Petititioner mail**:
-      ${ word(yesno(petititioners1_mail)) }
-  - Edit: court_mail
-    button: |
-      **Court mail**:
-      ${ word(yesno(court_mail)) }
----
-continue button field: docket_numbers.revisit
-id: "edit docket numbers"
-question: |
-  Edit docket_numbers
-subquestion: |
-  ${ docket_numbers.table }
-
-  ${ docket_numbers.add_action() }
----
-table: docket_numbers.table
-rows: docket_numbers
-columns:
-  - Name: |
-      row_item
-edit: True
-confirm: True
-
----
-continue button field: plaintiffs.revisit
-id: "edit plaintiffs"
-question: |
-  Edit plaintiffs
-subquestion: |
-  ${ plaintiffs.table }
-
-  ${ plaintiffs.add_action() }
----
-table: plaintiffs.table
-rows: plaintiffs
-columns:
-  - Name: |
-      row_item.name.full() if defined("row_item.name.first") else ""
-edit:
-  - name.first
-confirm: True
-
----
-continue button field: defendants.revisit
-id: "edit defendants"
-question: |
-  Edit defendants
-subquestion: |
-  ${ defendants.table }
-
-  ${ defendants.add_action() }
----
-table: defendants.table
-rows: defendants
-columns:
-  - Name: |
-      row_item.name.full() if defined("row_item.name.first") else ""
-edit:
-  - name.first
-confirm: True
-
----
-continue button field: petitioners.revisit
-id: "edit petitioners"
-question: |
-  Edit petitioners
-subquestion: |
-  ${ petitioners.table }
-
-  ${ petitioners.add_action() }
----
-table: petitioners.table
-rows: petitioners
-columns:
-  - Name: |
-      row_item.name.full() if defined("row_item.name.first") else ""
-  - Signature: |
-      row_item.signature if defined("row_item.signature") else ""
-edit:
-  - name.first
-  - signature
-confirm: True
-
----
-continue button field: respondents.revisit
-id: "edit respondents"
-question: |
-  Edit respondents
-subquestion: |
-  ${ respondents.table }
-
-  ${ respondents.add_action() }
----
-table: respondents.table
-rows: respondents
-columns:
-  - Name: |
-      row_item.name.full() if defined("row_item.name.first") else ""
-edit:
-  - name.first
-confirm: True
-
----
-id: download animals_209a
-event: animals_209a_download
-question: |
-  All done
-subquestion: |
-  Thank you ${users}. Your form is ready to download and deliver.
-  
-  View, download and send your form below. Click the "Edit answers" button to fix any mistakes.
-
-  ${ action_button_html(url_action('review_animals_209a'), label='Edit answers', color='info') }
-  
-  
-  ${ al_user_bundle.download_list_html() }
-  
-
-  ${ al_user_bundle.send_button_html(show_editable_checkbox=False) }
-
-progress: 100
----
-# ALDocument objects specify the metadata for each template
-objects:
-  - animals_209a_Post_interview_instructions: ALDocument.using(title="Instructions", filename="animals_209a_next_steps.docx", enabled=True, has_addendum=False)
-  - animals_209a_attachment: ALDocument.using(title="Animals 209A", filename="animals_209a", enabled=True, has_addendum=False, )
----
-# Bundles group the ALDocuments into separate downloads, such as for court and for the user
-objects:
-  - al_user_bundle: ALDocumentBundle.using(elements=[animals_209a_Post_interview_instructions, animals_209a_attachment], filename="animals_209a", title="All forms to download for your records", enabled=True)
-  - al_court_bundle: ALDocumentBundle.using(elements=[animals_209a_attachment],  filename="animals_209a", title="All forms to deliver to court", enabled=True)
----
-# Each attachment defines a key in an ALDocument. We use `i` as the placeholder here so the same template is 
-# used for "preview" and "final" keys, and logic in the template checks the value of 
-# `i` to show or hide the user's signature
-attachment:
-  name: Post-interview-Instructions
-  filename: animals_209a_next_steps
-  docx template file: animals_209a_next_steps.docx
-  variable name: animals_209a_Post_interview_instructions[i]
-  skip undefined: True
-  tagged pdf: True
----
-attachment:
-  name: animals 209a
-  filename: animals_209a
-  variable name: animals_209a_attachment[i]
-  skip undefined: True
-  pdf template file: animals_209a.pdf
-  fields:
-      - "boston_municipal_court": ${ boston_municipal_court }
-      - "district_court": ${ district_court }
-      - "juvenile_court": ${ juvenile_court }
-      - "probate_family_court": ${ probate_family_court }
-      - "superior_court": ${ superior_court }
-      - "docket_numbers": ${ docket_numbers }
-      - "trial_court_division": ${ trial_court.division }
-      - "plaintiffs1_name_full": ${ plaintiffs[0] }
-      - "defendants1_name_full": ${ defendants[0] }
-      - "petitioners1_name_full": ${ petitioners[0] }
-      - "order_requested": ${ order_requested }
-      - "domesticated_animals": ${ domesticated_animals }
-      - "respondents1_name_full": ${ respondents[0] }
-      - "respondents1_refrain": ${ respondents1_refrain }
-      - "domesticated_animals1": ${ domesticated_animals1 }
-      - "petitioners1_name_full1": ${ petitioners1_name_full1 }
-      - "petitioners1_possess": ${ petitioners1_possess }
-      - "domesticated_animals2": ${ domesticated_animals2 }
-      - "supporting_statement": ${ supporting_statement }
-      - "signature_date": ${ signature_date }
-      - "petitioners1_signature": ${ petitioners[0].signature }
-      - "petititioners1_mail": ${ petititioners1_mail }
-      - "court_mail": ${ court_mail }
-
-
-
+      Hearing details
+    show if: notice != "later"
