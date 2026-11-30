@@ -154,7 +154,7 @@ id: type of protection
 question: |
   What do you want the court to do?
 subquestion: |
-  Protection can stop abuse, threats, harm, taking or hiding an animal. It can also stop someone from selling, giving away or getting rid of an animal, putting a legal claim on it, or interfering in other ways. Choose either or both orders.
+  Protection can stop abuse, threats, harm, taking or hiding an animal. It can also stop someone from selling, giving away or getting rid of an animal. The judge can forbid legal claims on the animal and other interference. Choose either or both orders.
 fields:
   - Stop the other person from harming or interfering with the animals: stop_harm
     datatype: yesno
@@ -305,7 +305,7 @@ subquestion: |
   Check that each statement is true before signing under penalties of perjury. Take the signed petition
   and any extra pages to the clerk. The judge decides whether to make the order.
   % if notice == "petitioner":
-  If a court order limits contact or you have too little time, ask the clerk what you can do safely before you send anything.
+  Does a court order limit contact, or do you have too little time? Ask the clerk what to do safely before you send anything.
   Make a copy of the signed petition and extra pages. Mail it to the respondent at least 10 days before the hearing.
   % elif notice == "court":
   You said the court set the hearing and mailed notice to both sides. Check the date, time and location on your copy.
