@@ -305,7 +305,7 @@ subquestion: |
   Check that each statement is true before signing under penalties of perjury. Take the signed petition
   and any extra pages to the clerk. The judge decides whether to make the order.
   % if notice == "petitioner":
-  Does a court order limit contact, or do you have too little time? Ask the clerk what to do safely before you send anything.
+  If an order limits contact, ask the clerk how to give notice safely before you mail anything. Also ask the clerk what to do if fewer than 10 days remain.
   Make a copy of the signed petition and extra pages. Mail it to the respondent at least 10 days before the hearing.
   % elif notice == "court":
   You said the court set the hearing and mailed notice to both sides. Check the date, time and location on your copy.
