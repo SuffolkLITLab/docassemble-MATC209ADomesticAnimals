@@ -295,17 +295,39 @@ attachment:
   fields:
     - "trial_court_division": ${ division }
     - "docket_number": ${ docket_number }
-    - "plaintiffs1_name_full": ${ signer if role == "plaintiff" else opponent }
-    - "defendants1_name_full": ${ opponent if role == "plaintiff" else signer }
+    - "plaintiffs1_name_full": |
+        % if role == 'plaintiff':
+        ${ signer }
+        % else:
+        ${ opponent }
+        % endif
+    - "defendants1_name_full": |
+        % if role == 'plaintiff':
+        ${ opponent }
+        % else:
+        ${ signer }
+        % endif
     - "petitioners1_name_full": ${ signer }
     - "order_requested": ${ qualifies == "qualified" or qualifies is True }
     - "domesticated_animals": ${ animal_list }
     - "respondents1_refrain": ${ stop_harm }
     - "petitioners1_possess": ${ give_care }
-    - "possession_requester": ${ signer if give_care else "" }
-    - "domesticated_animals2": ${ care_pets if give_care else "" }
-    - "respondents1_name_full": ${ opponent if stop_harm else "" }
-    - "domesticated_animals1": ${ protected_pets if stop_harm else "" }
+    - "possession_requester": |
+        % if give_care:
+        ${ signer }
+        % endif
+    - "domesticated_animals2": |
+        % if give_care:
+        ${ care_pets }
+        % endif
+    - "respondents1_name_full": |
+        % if stop_harm:
+        ${ opponent }
+        % endif
+    - "domesticated_animals1": |
+        % if stop_harm:
+        ${ protected_pets }
+        % endif
     - "supporting_statement": ${ facts }
     - "petitioner_mail": ${ notice == "petitioner" }
     - "court_mail": ${ notice == "court" }
@@ -314,10 +336,25 @@ attachment:
     - "juvenile_court": ${ department == "Juvenile Court" }
     - "probate_family_court": ${ department == "Probate and Family Court" }
     - "superior_court": ${ department == "Superior Court" }
-    - "hearing_court": ${ hearing_court.strip()[:-6].rstrip() if notice != "later" and hearing_court.strip().lower().endswith(" court") else (hearing_court if notice != "later" else "") }
-    - "hearing_city": ${ hearing_city if notice != "later" else "" }
-    - "hearing_date": ${ hearing_date.format("MM/dd/yyyy") if notice != "later" else "" }
-    - "hearing_time": ${ format_time(hearing_time, format="h:mm a").replace(chr(8239), " ") if notice != "later" else "" }
+    - "hearing_court": |
+        % if notice != "later" and hearing_court.strip().lower().endswith(" court"):
+        ${ hearing_court.strip()[:-6].rstrip() }
+        % elif notice != "later":
+        ${ hearing_court }
+        % endif
+    - "hearing_city": |
+        % if notice != 'later':
+        ${ hearing_city }
+        % endif
+    - "hearing_date": |
+        % if notice != 'later':
+        ${ hearing_date.format('MM/dd/yyyy') }
+        % endif
+    - "hearing_time": |
+        % if notice != 'later':
+        ${ format_time(hearing_time, format='h:mm a').replace(chr(8239), ' ') }
+        % endif
+
 ---
 id: review pet petition
 event: review_petition
