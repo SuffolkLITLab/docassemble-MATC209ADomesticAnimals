@@ -1,20 +1,18 @@
 # Ask the court to protect a pet
 
-Use this petition to ask a Massachusetts judge to protect a pet or other domesticated animal under G.L. c. 209A, § 11. You must be a party in a case where someone has asked for or received a qualifying order or judgment.
+Ask a judge to help keep a pet safe in a Massachusetts court case. For example, someone may have said they will hurt your dog. You can ask the judge to tell them to leave the dog alone. You can also ask the judge to let you take your dog with you and care for it.
 
-For example, your partner may have threatened to hurt your dog, and you want the judge to order them to leave the dog alone. An ex-partner may have said they will give away your child’s cat, and you want the judge to stop them. Or you may be leaving home for safety and want the judge to let you take your pet and care for it.
+You can use the form for pets and other domesticated animals, such as a horse. The court calls this written request a petition. You must have a case that fits the rules below.
 
-Have the case papers and a list of the animals ready. When you finish, sign the petition and take it to the clerk. You will also need to arrange notice of the hearing.
-
-You must be a party in the related case. A qualifying order or judgment must have been requested or issued. A request made today may count. The interview shows the statement on the court form so you can check whether it fits your case.
+Your name must be on the court papers as one of the people in the case. Someone must have asked for or received one of the orders listed on the form. They can ask for it today. We will show you the list.
 
 ## Before you start
 
-Get the names on the case papers, court division, and case number if you have one. List each animal and its connection to either party or a child living in the home. Think about what happened and what you want the judge to order. Have any hearing date and notice details ready. The other person may see what you write.
+Get your court papers. Make a list of the pets. For each pet, write down who owns it or keeps it. Gather any letters about a hearing. The other person may see what you write.
 
 ## After you finish
 
-Check the petition, then print, sign, and date it. Take it and any extra pages to the clerk handling the related case. Follow any order that limits contact. Ask the clerk to schedule the hearing and notify both sides by mail. Or get the hearing date, fill out page 2, and mail a copy at least 10 days before the hearing.
+Check the form, then print, sign and date it. Take it and any extra pages to the clerk where your case is filed. Follow any order that limits contact. You can ask the clerk to set a hearing date and mail the details to both sides. Or get the date and fill in page 2. Mail the other person a copy at least 10 days before the hearing.
 
 The interview uses the [court’s petition](https://www.mass.gov/doc/petition-filed-pursuant-to-gl-209a-s-11-relative-to-domesticated-animals/download) under [G.L. c. 209A, § 11](https://malegislature.gov/Laws/GeneralLaws/PartII/TitleIII/Chapter209a/Section11). Longer animal descriptions and statements print on a continuation page.
 

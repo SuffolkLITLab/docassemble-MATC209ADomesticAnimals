@@ -5,17 +5,15 @@ include:
 ---
 metadata:
   can_I_use_this_form: |
-    You must be a party in the related case. A qualifying order or judgment must have been requested or issued. A request made today may count. The interview shows the statement on the court form so you can check whether it fits your case.
+    Your name must be on the court papers as one of the people in the case. Someone must have asked for or received one of the orders listed on the form. They can ask for it today. We will show you the list.
   before_you_start: |
-    Get the names on the case papers, court division, and case number if you have one. List each animal and its connection to either party or a child living in the home. Think about what happened and what you want the judge to order. Have any hearing date and notice details ready. The other person may see what you write.
+    Get your court papers. Make a list of the pets. For each pet, write down who owns it or keeps it. Gather any letters about a hearing. The other person may see what you write.
   title: Ask the court to protect a pet
   short title: Protect a pet
   description: |
-    Use this petition to ask a Massachusetts judge to protect a pet or other domesticated animal under G.L. c. 209A, § 11. You must be a party in a case where someone has asked for or received a qualifying order or judgment.
+    Ask a judge to help keep a pet safe in a Massachusetts court case. For example, someone may have said they will hurt your dog. You can ask the judge to tell them to leave the dog alone. You can also ask the judge to let you take your dog with you and care for it.
 
-    For example, your partner may have threatened to hurt your dog, and you want the judge to order them to leave the dog alone. An ex-partner may have said they will give away your child’s cat, and you want the judge to stop them. Or you may be leaving home for safety and want the judge to let you take your pet and care for it.
-
-    Have the case papers and a list of the animals ready. When you finish, sign the petition and take it to the clerk. You will also need to arrange notice of the hearing.
+    You can use the form for pets and other domesticated animals, such as a horse. The court calls this written request a petition. You must have a case that fits the rules below.
   authors:
   - Alara Akisik
   - Suffolk LIT Clinic
@@ -41,7 +39,7 @@ metadata:
   help_page_url: https://www.mass.gov/info-details/massachusetts-law-about-animals
   help_page_title: Court orders about pets
   when_you_are_finished: |
-    Check the petition, then print, sign, and date it. Take it and any extra pages to the clerk handling the related case. Follow any order that limits contact. Ask the clerk to schedule the hearing and mail notice to both sides. Or get the hearing date, fill out page 2, and mail a copy at least 10 days before the hearing.
+    Check the form, then print, sign and date it. Take it and any extra pages to the clerk where your case is filed. Follow any order that limits contact. You can ask the clerk to set a hearing date and mail the details to both sides. Or get the date and fill in page 2. Mail the other person a copy at least 10 days before the hearing.
   integrated_efiling: false
   integrated_email_filing: false
   languages:
@@ -83,9 +81,9 @@ code: |
 ---
 id: party eligibility
 question: |
-  Are you a party in the Massachusetts case?
+  Is your name on the papers in the Massachusetts case?
 subquestion: |
-  Your name must be on the case papers as a party. This includes papers you are filing today.
+  Choose Yes if the papers name you as a party. For example, you may have started the case or need to answer it. Include papers you file today.
 fields:
   - no label: named_party
     datatype: yesnoradio
@@ -93,20 +91,19 @@ fields:
 id: signer is not a party
 event: nonparty_exit
 question: |
-  This petition asks a party to sign
+  One of the people in the case must sign
 subquestion: |
-  Ask the clerk or a Court Service Center about other ways to get help for the animal.
+  Ask the clerk for help with the pet. You can also ask a Court Service Center.
 buttons:
   - Exit: exit
 ---
 id: qualifying order
 question: |
-  Has anyone asked for or received a qualifying order or judgment in this case?
+  Has anyone asked for or received one of the orders on the court form?
 subquestion: |
-  Choose Yes only if the statement below fits your case. It can count if someone asked for the order today.
-  If you are not sure, choose “Not sure” and ask for help before signing.
+  Examples include orders to move out, stay away or stop contact. Some orders in family and child custody cases also count.
 
-  The check box on the court form says:
+  Choose Yes only if someone asked for or got an order on the court’s list below. You can ask for it today. You can choose “Not sure.”
 
   > In the above-captioned matter there has been requested or issued a temporary or permanent vacate,
   stay away, restraining or no contact order or a judgment under G. L. c. 208, §§ 18, 34B or 34C,
@@ -123,7 +120,7 @@ fields:
 id: unsure of qualifying order
 event: qualification_help
 question: |
-  Check which order or judgment applies
+  Find out if your case fits
 subquestion: |
   Show the first check box on the [blank court petition](https://www.mass.gov/doc/petition-filed-pursuant-to-gl-209a-s-11-relative-to-domesticated-animals/download)
   to the clerk or a Court Service Center. Bring your case papers.
@@ -133,20 +130,19 @@ buttons:
 id: other party title
 event: caption_help
 question: |
-  Check how to list your name
+  Find out where to put your name
 subquestion: |
-  Ask the clerk how to list the parties on the [blank court petition](https://www.mass.gov/doc/petition-filed-pursuant-to-gl-209a-s-11-relative-to-domesticated-animals/download).
-  Bring your case papers if you have them. Choose Back if you know how you are listed.
+  Ask the clerk where your name goes on the [blank court form](https://www.mass.gov/doc/petition-filed-pursuant-to-gl-209a-s-11-relative-to-domesticated-animals/download).
+  Bring your case papers. Choose Back if you know your title.
 buttons:
   - Exit: exit
 ---
 id: case exit
 event: case_exit
 question: |
-  Someone must also ask for a related court order
+  You need a case about one of the listed orders
 subquestion: |
-  This pet petition cannot start a case on its own. Ask the clerk how to file it
-  when you ask for protection. [Read the court's guide](https://www.mass.gov/info-details/massachusetts-law-about-animals).
+  This pet form cannot start a case. Ask the clerk how to file it when you ask for a protection order. [Read the court's guide](https://www.mass.gov/info-details/massachusetts-law-about-animals).
 buttons:
   - Exit: exit
 ---
@@ -154,17 +150,17 @@ id: type of protection
 question: |
   What do you want the court to do?
 subquestion: |
-  Protection can stop abuse, threats, harm, taking or hiding an animal. It can also stop someone from selling, giving away or getting rid of an animal. The judge can forbid legal claims on the animal and other interference. Choose either or both orders.
+  The judge can stop the other person from hurting, threatening, taking or hiding a pet. This includes selling it, giving it away or using it to back a debt. You can also ask to keep the pet. Pick one or both orders.
 fields:
-  - Stop the other person from harming or interfering with the animals: stop_harm
+  - Tell the other person to leave the animals alone: stop_harm
     datatype: yesno
-  - Give me possession, care and control of the animals: give_care
+  - Let me keep, care for and make choices for the animals: give_care
     datatype: yesno
 ---
 id: relief exit
 event: relief_exit
 question: |
-  This petition asks for at least one of those orders
+  Choose at least one order to use this form
 subquestion: |
   If you need a different order, ask the clerk which form fits your case.
 buttons:
@@ -186,9 +182,9 @@ fields:
 id: court exit
 event: court_exit
 question: |
-  Your court is outside this form's list
+  Your court is not listed
 subquestion: |
-  Ask the clerk in the court handling your case how to ask for protection for a pet.
+  Ask your court clerk how to seek help for your pet.
 buttons:
   - Exit: exit
 ---
@@ -196,8 +192,7 @@ id: case details
 question: |
   Who is in your case?
 subquestion: |
-  Copy the court division and names from the case papers. If you are starting the case today,
-  leave the case number blank until the clerk gives you one.
+  Copy the names from the top of your case papers. Leave the case number blank if you have none.
 fields:
   - Court division: division
     hint: For example, Worcester Division
@@ -205,18 +200,17 @@ fields:
     required: False
   - Your full name: signer
   - Other person's full name: opponent
-  - How are you listed on the case papers?: role
+  - What title is next to your name on the case papers?: role
     choices:
-      - Plaintiff: plaintiff
-      - Defendant: defendant
+      - Plaintiff (the person who started the case): plaintiff
+      - Defendant (the person who must answer the case): defendant
       - Another title or I am not sure: other
 ---
 id: pets
 question: |
   Which pets need protection?
 subquestion: |
-  The other person may see your answers. Avoid giving a safe or private address.
-  Give each animal's name and a short description. Say who owns, possesses, leases, keeps, or holds it. This can be either party or a minor child who lives in the household.
+  Leave out any address you need to keep safe. Name and describe each pet. Say who owns, rents, holds or keeps it. This can be you, the other person or a child under 18 living in the home.
 fields:
   - All pets you want the order to cover: animal_list
     input type: area
@@ -238,16 +232,17 @@ fields:
 ---
 id: hearing notice
 question: |
-  What has happened with notice of the hearing?
+  Who will mail the hearing details?
 subquestion: |
-  Follow any order that limits contact. Ask the clerk how to give notice safely. You can ask the clerk to schedule the hearing and mail notice to both sides.
-  Or get the hearing details from the clerk and fill in page 2. Mail the other person a copy at least 10 days before the hearing. You can leave page 2 blank while arranging notice.
+  A hearing is when you can speak to the judge. Follow any limits on contact. The clerk can help you give notice safely.
+
+  Ask the clerk to set a date and mail the details to both sides. Or get the date and fill in page 2. Mail the other person a copy at least 10 days before the hearing. You can leave page 2 blank for now.
 fields:
   - Choose one: notice
     choices:
       - I want to leave this section blank for now: later
-      - I have the hearing date and am mailing notice: petitioner
-      - I know the court set the hearing and mailed notice to both sides: court
+      - I have the date and am mailing a copy to the other person: petitioner
+      - The court set the date and already mailed the details to both sides: court
 ---
 id: hearing details
 question: |
@@ -291,7 +286,7 @@ id: check the petition
 question: |
   Check your petition
 subquestion: |
-  Open the PDF and check each answer. Make sure the full names and descriptions fit.
+  Open the form. Check the names, pet details and facts.
   ${ action_button_html(url_action("review_petition"), label="Edit answers") }
   ${ finished_petition }
 continue button field: checked_petition
@@ -302,15 +297,14 @@ question: |
   Print and sign your petition
 subquestion: |
   [Download the petition](${ finished_petition.url_for() }). Sign and date it on page 1.
-  Check that each statement is true before signing under penalties of perjury. Take the signed petition
-  and any extra pages to the clerk. The judge decides whether to make the order.
+  By signing, you swear your answers are true. You can be punished for lying on purpose. Take the signed form and extra pages to the clerk. The judge decides.
   % if notice == "petitioner":
-  If an order limits contact, ask the clerk how to give notice safely before you mail anything. Also ask the clerk what to do if fewer than 10 days remain.
-  Make a copy of the signed petition and extra pages. Mail it to the respondent at least 10 days before the hearing.
+  Does an order limit contact? Ask the clerk how to mail safely. Also ask what to do if the hearing is less than 10 days away.
+  Make a copy of the signed form and any extra pages. Mail the copy to the other person at least 10 days before the hearing.
   % elif notice == "court":
-  You said the court set the hearing and mailed notice to both sides. Check the date, time and location on your copy.
+  You said the court already mailed the hearing details to both sides. Check where and when to go.
   % else:
-  Follow any court order that limits contact. Ask the clerk to schedule the hearing and mail notice to both sides. Or get a hearing date and fill in page 2. Check the first box and mail a copy at least 10 days before the hearing.
+  Follow any order that limits contact. You can ask the clerk to set a hearing date and mail the details to both sides. Or get the date and fill in page 2. Check the first box. Mail the other person a copy at least 10 days before the hearing.
   % endif
   Leave the judge's decision and signature blank.
 
