@@ -143,7 +143,7 @@ id: type of protection
 question: |
   What do you want the court to do?
 fields:
-  - Order the other person not to harm, threaten, take, hide, transfer, encumber, dispose of or interfere with the animals: stop_harm
+  - Order the other person not to abuse, harm, threaten, take, hide, transfer, encumber, dispose of or interfere with the animals: stop_harm
     datatype: yesno
   - Give me possession, care and control of the animals: give_care
     datatype: yesno
@@ -202,7 +202,7 @@ question: |
   Which pets need protection?
 subquestion: |
   The other person may see your answers. Avoid giving a safe or private address.
-  For each pet or other domesticated animal, give its name, a short description, and who owns or keeps it.
+  For each pet or other domesticated animal, give its name, a short description, and who owns, possesses, leases, keeps, or holds it.
   Include pets kept by either person or a child in the home.
 fields:
   - All pets covered by your request: animal_list
