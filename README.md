@@ -1,6 +1,6 @@
 # Ask the court to protect a pet
 
-Ask a Massachusetts court to protect a pet or other domesticated animal in a related court case. This petition under G.L. c. 209A, § 11 can ask the judge to stop someone from harming or taking an animal. It can also ask the judge to give you possession, care, and control of the animal.
+Ask a Massachusetts court to protect a pet or other domesticated animal in a related court case. This petition under G.L. c. 209A, § 11 can ask the judge to stop someone from harming or taking an animal. It can also ask the judge to give you possession, care, and control of the animal. Have the case papers and a list of the animals ready. When you finish, sign the petition and take it to the clerk. You will also need to arrange notice of the hearing.
 
 You must be a party in the related case. A qualifying order or judgment must have been requested or issued. A request made today may count. The interview shows the statement on the court form so you can check whether it fits your case.
 
