@@ -50,6 +50,8 @@ mandatory: True
 code: |
   if not named_party:
     nonparty_exit
+  if qualifies == "unsure":
+    qualification_help
   if qualifies != "qualified" and qualifies is not True:
     case_exit
   if not (stop_harm or give_care):
@@ -58,6 +60,8 @@ code: |
   if department == "Other":
     court_exit
   signer
+  if role == "other":
+    caption_help
   animal_list
   facts
   notice
@@ -104,6 +108,26 @@ fields:
       - "Yes": qualified
       - "No": outside
       - Not sure: unsure
+---
+id: unsure of qualifying order
+event: qualification_help
+question: |
+  Check which order or judgment applies
+subquestion: |
+  Show the first check box on the [blank court petition](https://www.mass.gov/doc/petition-filed-pursuant-to-gl-209a-s-11-relative-to-domesticated-animals/download)
+  and your case papers to the clerk or a Court Service Center before you sign.
+buttons:
+  - Exit: exit
+---
+id: other party title
+event: caption_help
+question: |
+  Check how to list your name
+subquestion: |
+  Ask the clerk how to list the parties on the [blank court petition](https://www.mass.gov/doc/petition-filed-pursuant-to-gl-209a-s-11-relative-to-domesticated-animals/download).
+  Bring your case papers if you have them. Choose Back if you know how you are listed.
+buttons:
+  - Exit: exit
 ---
 id: case exit
 event: case_exit
@@ -171,6 +195,7 @@ fields:
     choices:
       - Plaintiff: plaintiff
       - Defendant: defendant
+      - Another title or I am not sure: other
 ---
 id: pets
 question: |
@@ -206,7 +231,7 @@ question: |
 subquestion: |
   You can leave the boxes blank while you arrange notice. Follow any order that limits contact. Ask the clerk how to give notice safely. If you mail the notice, get the hearing details
   from the clerk and mail the other person a copy at least 10 days before the hearing.
-  You can ask the clerk to schedule the hearing and notify both sides by mail.
+  You must either arrange notice yourself as described above or ask the clerk to schedule the hearing and notify both sides by mail.
 fields:
   - Choose one: notice
     choices:
@@ -247,12 +272,12 @@ subquestion: |
   Check that each statement is true before signing under penalties of perjury. Take the signed petition
   and any extra pages to the clerk. The judge decides whether to issue an order.
   % if notice == "petitioner":
-  Make a copy of the signed petition and any extra pages. Mail the copy to the other person (the respondent) at least 10 days before the hearing.
-  If a court order limits contact or there is too little time, ask the clerk how to proceed safely.
+  If a court order limits contact or there is too little time, ask the clerk how to proceed safely first.
+  Make a copy of the signed petition and extra pages. Mail it to the respondent at least 10 days before the hearing.
   % elif notice == "court":
   You said the court set the hearing and mailed notice to both sides. Check the date, time and place on your copy.
   % else:
-  Ask the clerk to schedule the hearing and notify both sides, or get the hearing details and arrange timely notice.
+  You must either ask the clerk to schedule the hearing and notify both sides by mail, or get a date, complete page 2, check the first box, and mail a copy to the respondent at least 10 days before the hearing.
   Follow any court order that limits contact.
   % endif
   Leave the judge's decision and signature blank.
