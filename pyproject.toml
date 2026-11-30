@@ -7,19 +7,24 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "docassemble.MATC209ADomesticAnimals"
 version = "0.0.1"
-description = "A docassemble extension."
+description = "Ask a Massachusetts court for an order about a pet in a qualifying case."
 readme = "README.md"
 authors = [
-    { name = "Suffolk LIT Clinic", email = "litlab@su.suffolk.edu" },
+    { name = "Alara Akisik" },
+    { name = "Suffolk LIT Clinic" },
 ]
 dependencies = [
+    "docassemble.LITLabTheme @ git+https://github.com/SuffolkLITLab/docassemble-LITLabTheme.git@main",
     "zope.interface>=8.0.1",
 ]
 
+maintainers = [{ email = "litlab@su.suffolk.edu" }]
+
 [project.urls]
-Homepage = "https://docassemble.org"
+Homepage = "https://github.com/SuffolkLITLab/docassemble-MATC209ADomesticAnimals"
 
 [tool.setuptools.packages.find]
 where = [
     ".",
 ]
+include = ["docassemble.MATC209ADomesticAnimals", "docassemble.MATC209ADomesticAnimals.*"]
