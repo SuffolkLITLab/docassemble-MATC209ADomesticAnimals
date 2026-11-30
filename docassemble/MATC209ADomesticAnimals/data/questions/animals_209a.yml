@@ -50,7 +50,7 @@ mandatory: True
 code: |
   if not named_party:
     nonparty_exit
-  if not qualifies:
+  if qualifies != "qualified" and qualifies is not True:
     case_exit
   if not (stop_harm or give_care):
     relief_exit
@@ -88,15 +88,22 @@ id: qualifying order
 question: |
   Has anyone asked for or received a qualifying order or judgment in this case?
 subquestion: |
-  Choose Yes if you are asking for an order now, or have already asked for or received one.
-  It must be an order to leave a home, stay away, avoid contact, or give similar protection
-  in an abuse, harassment, family, or child custody case. The form also covers certain judgments and temporary or permanent injunctions.
-  The laws listed are G.L. c. 208, §§ 18, 34B or 34C; c. 209, § 32; c. 209A, §§ 3–5;
-  c. 209C, §§ 15 or 20; and c. 258E, §§ 3–7. If you are unsure, ask the clerk before signing.
-  You can file both requests at the same time.
+  Choose Yes only if the statement below fits your case. A request made today can count.
+  If you are not sure, choose “Not sure” and ask for help before signing.
+
+  The check box on the court form says:
+
+  > In the above-captioned matter there has been requested or issued a temporary or permanent vacate,
+  stay away, restraining or no contact order or a judgment under G. L. c. 208, §§ 18, 34B or 34C,
+  G. L. c. 209, § 32, G. L. c. 209A, §§ 3, 4 or 5, G. L. c. 209C, §§ 15 or 20, or G. L. c. 258E,
+  §§ 3 to 7 inclusive, or a temporary restraining order or preliminary or permanent injunction relative
+  to a domestic relations, child custody, domestic abuse or abuse prevention proceeding.
 fields:
   - no label: qualifies
-    datatype: yesnoradio
+    choices:
+      - "Yes": qualified
+      - "No": outside
+      - Not sure: unsure
 ---
 id: case exit
 event: case_exit
@@ -112,9 +119,9 @@ id: type of protection
 question: |
   What do you want the court to do?
 fields:
-  - Order the other person to leave the pets alone: stop_harm
+  - Order the other person not to harm, threaten, take, hide, transfer, encumber, dispose of or interfere with the animals: stop_harm
     datatype: yesno
-  - Give me care and control of the pets: give_care
+  - Give me possession, care and control of the animals: give_care
     datatype: yesno
 ---
 id: relief exit
@@ -240,7 +247,7 @@ subquestion: |
   Check that each statement is true before signing under penalties of perjury. Take the signed petition
   and any extra pages to the clerk. The judge decides whether to issue an order.
   % if notice == "petitioner":
-  Make a copy of the signed petition and any extra pages. Mail the copy at least 10 days before the hearing.
+  Make a copy of the signed petition and any extra pages. Mail the copy to the other person (the respondent) at least 10 days before the hearing.
   If a court order limits contact or there is too little time, ask the clerk how to proceed safely.
   % elif notice == "court":
   You said the court set the hearing and mailed notice to both sides. Check the date, time and place on your copy.
@@ -261,7 +268,7 @@ attachment:
     - "plaintiffs1_name_full": ${ signer if role == "plaintiff" else opponent }
     - "defendants1_name_full": ${ opponent if role == "plaintiff" else signer }
     - "petitioners1_name_full": ${ signer }
-    - "order_requested": ${ qualifies }
+    - "order_requested": ${ qualifies == "qualified" or qualifies is True }
     - "domesticated_animals": ${ animal_list }
     - "respondents1_refrain": ${ stop_harm }
     - "petitioners1_possess": ${ give_care }
@@ -302,7 +309,10 @@ review:
   - Edit: facts
     button: |
       What happened: ${ facts }
-  - Edit: notice
+  - Edit:
+      - notice
+      - undefine:
+          - hearing_date
     button: |
       Hearing notice
   - Edit: hearing_court
