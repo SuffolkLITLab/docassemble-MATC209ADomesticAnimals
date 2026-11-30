@@ -41,7 +41,7 @@ metadata:
   help_page_url: https://www.mass.gov/info-details/massachusetts-law-about-animals
   help_page_title: Court orders about pets
   when_you_are_finished: |
-    Check the petition, then print, sign, and date it. Take it and any extra pages to the clerk handling the related case. Follow any order that limits contact. Ask the clerk to schedule the hearing and notify both sides by mail. Or get the hearing date, fill out page 2, and mail a copy at least 10 days before the hearing.
+    Check the petition, then print, sign, and date it. Take it and any extra pages to the clerk handling the related case. Follow any order that limits contact. Ask the clerk to schedule the hearing and mail notice to both sides. Or get the hearing date, fill out page 2, and mail a copy at least 10 days before the hearing.
   integrated_efiling: false
   integrated_email_filing: false
   languages:
@@ -103,7 +103,7 @@ id: qualifying order
 question: |
   Has anyone asked for or received a qualifying order or judgment in this case?
 subquestion: |
-  Choose Yes only if the statement below fits your case. A request made today can count.
+  Choose Yes only if the statement below fits your case. It can count if someone asked for the order today.
   If you are not sure, choose “Not sure” and ask for help before signing.
 
   The check box on the court form says:
@@ -143,10 +143,10 @@ buttons:
 id: case exit
 event: case_exit
 question: |
-  You need a related request for a court order
+  Someone must also ask for a related court order
 subquestion: |
-  A request about a pet cannot start a case on its own. Ask the clerk about filing it
-  with a request for protection. [Read the court's guide](https://www.mass.gov/info-details/massachusetts-law-about-animals).
+  This pet petition cannot start a case on its own. Ask the clerk how to file it
+  when you ask for protection. [Read the court's guide](https://www.mass.gov/info-details/massachusetts-law-about-animals).
 buttons:
   - Exit: exit
 ---
@@ -154,7 +154,7 @@ id: type of protection
 question: |
   What do you want the court to do?
 subquestion: |
-  Protection can stop abuse, threats, harm, taking or hiding an animal. It can also stop transfer, disposal, placing a claim on the animal, or other interference. Choose either or both orders.
+  Protection can stop abuse, threats, harm, taking or hiding an animal. It can also stop someone from selling, giving away or getting rid of an animal, putting a legal claim on it, or interfering in other ways. Choose either or both orders.
 fields:
   - Stop the other person from harming or interfering with the animals: stop_harm
     datatype: yesno
@@ -218,7 +218,7 @@ subquestion: |
   The other person may see your answers. Avoid giving a safe or private address.
   Give each animal's name and a short description. Say who owns, possesses, leases, keeps, or holds it. This can be either party or a minor child who lives in the household.
 fields:
-  - All pets covered by your request: animal_list
+  - All pets you want the order to cover: animal_list
     input type: area
   - Pets the other person must leave alone: protected_pets
     show if:
@@ -240,7 +240,7 @@ id: hearing notice
 question: |
   What has happened with notice of the hearing?
 subquestion: |
-  Follow any order that limits contact. Ask the clerk how to give notice safely. You can ask the clerk to schedule the hearing and notify both sides by mail.
+  Follow any order that limits contact. Ask the clerk how to give notice safely. You can ask the clerk to schedule the hearing and mail notice to both sides.
   Or get the hearing details from the clerk and fill in page 2. Mail the other person a copy at least 10 days before the hearing. You can leave page 2 blank while arranging notice.
 fields:
   - Choose one: notice
@@ -303,14 +303,14 @@ question: |
 subquestion: |
   [Download the petition](${ finished_petition.url_for() }). Sign and date it on page 1.
   Check that each statement is true before signing under penalties of perjury. Take the signed petition
-  and any extra pages to the clerk. The judge decides whether to issue an order.
+  and any extra pages to the clerk. The judge decides whether to make the order.
   % if notice == "petitioner":
-  If a court order limits contact or there is too little time, ask the clerk how to proceed safely first.
+  If a court order limits contact or you have too little time, ask the clerk what you can do safely before you send anything.
   Make a copy of the signed petition and extra pages. Mail it to the respondent at least 10 days before the hearing.
   % elif notice == "court":
-  You said the court set the hearing and mailed notice to both sides. Check the date, time and place on your copy.
+  You said the court set the hearing and mailed notice to both sides. Check the date, time and location on your copy.
   % else:
-  Follow any court order that limits contact. Ask the clerk to schedule the hearing and notify both sides by mail. Or get a hearing date and fill in page 2. Check the first box and mail a copy at least 10 days before the hearing.
+  Follow any court order that limits contact. Ask the clerk to schedule the hearing and mail notice to both sides. Or get a hearing date and fill in page 2. Check the first box and mail a copy at least 10 days before the hearing.
   % endif
   Leave the judge's decision and signature blank.
 
