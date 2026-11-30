@@ -48,6 +48,8 @@ metadata:
 ---
 mandatory: True
 code: |
+  if not named_party:
+    nonparty_exit
   if not qualifies:
     case_exit
   if not (stop_harm or give_care):
@@ -64,13 +66,33 @@ code: |
   checked_petition
   pet_download
 ---
+id: party eligibility
+question: |
+  Are you a party in the Massachusetts case?
+subquestion: |
+  Your name must be on the case papers as a party. This includes papers you are filing today.
+fields:
+  - no label: named_party
+    datatype: yesnoradio
+---
+id: signer is not a party
+event: nonparty_exit
+question: |
+  This petition asks a party to sign
+subquestion: |
+  Ask the clerk or a Court Service Center how to ask for help with an animal if you are not a party.
+buttons:
+  - Exit: exit
+---
 id: qualifying order
 question: |
-  Is this request part of a Massachusetts court case?
+  Has anyone asked for or received a qualifying order or judgment in this case?
 subquestion: |
   Choose Yes if you are asking for an order now, or have already asked for or received one.
   It must be an order to leave a home, stay away, avoid contact, or give similar protection
-  in an abuse, harassment, family, or child custody case. The petition lists the laws that apply.
+  in an abuse, harassment, family, or child custody case. The form also covers certain judgments and temporary or permanent injunctions.
+  The laws listed are G.L. c. 208, §§ 18, 34B or 34C; c. 209, § 32; c. 209A, §§ 3–5;
+  c. 209C, §§ 15 or 20; and c. 258E, §§ 3–7. If you are unsure, ask the clerk before signing.
   You can file both requests at the same time.
 fields:
   - no label: qualifies
@@ -138,16 +160,17 @@ fields:
     required: False
   - Your full name: signer
   - Other person's full name: opponent
-  - Which person started the related case?: role
+  - How are you listed on the case papers?: role
     choices:
-      - I did (plaintiff): plaintiff
-      - The other person did (defendant): defendant
+      - Plaintiff: plaintiff
+      - Defendant: defendant
 ---
 id: pets
 question: |
   Which pets need protection?
 subquestion: |
-  For each pet, give its name, a short description, and who owns or keeps it.
+  The other person may see your answers. Avoid giving a safe or private address.
+  For each pet or other domesticated animal, give its name, a short description, and who owns or keeps it.
   Include pets kept by either person or a child in the home.
 fields:
   - All pets covered by your request: animal_list
@@ -174,7 +197,7 @@ id: hearing notice
 question: |
   What has happened with notice of the hearing?
 subquestion: |
-  This part of the form is optional. If you mail the notice, get the hearing details
+  You can leave the boxes blank while you arrange notice. Follow any order that limits contact. Ask the clerk how to give notice safely. If you mail the notice, get the hearing details
   from the clerk and mail the other person a copy at least 10 days before the hearing.
   You can ask the clerk to schedule the hearing and notify both sides by mail.
 fields:
@@ -188,14 +211,18 @@ id: hearing details
 question: |
   What hearing did the court schedule?
 fields:
-  - Court name: hearing_court
+  - Court name (the form adds “Court”): hearing_court
   - City or town: hearing_city
   - Hearing date: hearing_date
     datatype: date
   - Hearing time: hearing_time
     datatype: time
+validation code: |
+  if notice == "petitioner" and hearing_date < today().plus(days=10):
+    validation_error("The form says to mail a copy at least 10 days before the hearing. Ask the clerk how to arrange notice. Go back to the notice question if needed.")
 ---
 id: check the petition
+reconsider: pet_petition
 question: |
   Check your petition
 subquestion: |
@@ -210,8 +237,17 @@ question: |
   Print and sign your petition
 subquestion: |
   [Download the petition](${ pet_petition.pdf.url_for() }). Sign and date it on page 1.
-  Take it to the clerk in the court handling the related case. Ask how to get a hearing
-  and give notice. Follow any court order about contact with the other person.
+  Check that each statement is true before signing under penalties of perjury. Take the signed petition
+  and any extra pages to the clerk. The judge decides whether to issue an order.
+  % if notice == "petitioner":
+  Make a copy of the signed petition and any extra pages. Mail the copy at least 10 days before the hearing.
+  If a court order limits contact or there is too little time, ask the clerk how to proceed safely.
+  % elif notice == "court":
+  You said the court set the hearing and mailed notice to both sides. Check the date, time and place on your copy.
+  % else:
+  Ask the clerk to schedule the hearing and notify both sides, or get the hearing details and arrange timely notice.
+  Follow any court order that limits contact.
+  % endif
   Leave the judge's decision and signature blank.
 ---
 attachment:
@@ -241,7 +277,7 @@ attachment:
     - "juvenile_court": ${ department == "Juvenile Court" }
     - "probate_family_court": ${ department == "Probate and Family Court" }
     - "superior_court": ${ department == "Superior Court" }
-    - "hearing_court": ${ hearing_court if notice != "later" else "" }
+    - "hearing_court": ${ hearing_court.strip()[:-6].rstrip() if notice != "later" and hearing_court.strip().lower().endswith(" court") else (hearing_court if notice != "later" else "") }
     - "hearing_city": ${ hearing_city if notice != "later" else "" }
     - "hearing_date": ${ hearing_date.format("MM/dd/yyyy") if notice != "later" else "" }
     - "hearing_time": ${ format_time(hearing_time, format="h:mm a").replace(chr(8239), " ") if notice != "later" else "" }
