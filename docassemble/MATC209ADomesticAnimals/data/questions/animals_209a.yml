@@ -240,9 +240,9 @@ subquestion: |
 fields:
   - Choose one: notice
     choices:
-      - Leave this section blank for now: later
+      - I want to leave this section blank for now: later
       - I have the hearing date and am mailing notice: petitioner
-      - The court set the hearing and has mailed notice to both sides: court
+      - I know the court set the hearing and mailed notice to both sides: court
 ---
 id: hearing details
 question: |
